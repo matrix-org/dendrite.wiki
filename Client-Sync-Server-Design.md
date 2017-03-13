@@ -1,7 +1,7 @@
 Random notes until it exists when this page will be moved to a README.
 
  - Read from Roomserver output logs
- - Store the current state of the room along with the latest N events for each room.
+ - Store the current state of the room along with the latest N events for each room. (HACK: First cut we store ALL EVENTS EVAR, but this won't scale.)
  - On the first ever time starting up, replay logs from day 0 (HACK: this won't scale, we need an internal HTTP API on the Roomserver to get the "full state and N latest events for each room".)
  - Expose a public `/sync` endpoint for clients to hit.
 
