@@ -11,7 +11,7 @@ src/github.com/matrix-org/<component-name>/storage/     # Implementation of stor
 src/github.com/matrix-org/<component-name>/storage/<table-name>.go # Schema and queries for a single table.
 src/github.com/matrix-org/<component-name>/input/       # Consumers for internal kafka messages.
 src/github.com/matrix-org/<component-name>/query/       # Implementation of internal HTTP query APIs.
-src/github.com/matrix-org/<component-name>/routing/     # Implementation of external HTTP matrix APIs.
+src/github.com/matrix-org/<component-name>/routing/     # Entry point for external HTTP matrix APIs.
 ```
 
 New components must be placed in a directory under https://github.com/matrix-org/dendrite/tree/master/src/github.com/matrix-org/dendrite. They must produce at least one binary file and be documented with a README at the top-level of its directory.
