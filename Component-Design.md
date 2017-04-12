@@ -9,7 +9,7 @@ src/github.com/matrix-org/<component-name>/api/         # The structs and intern
 src/github.com/matrix-org/<component-name>/types/       # The types used internally by this component.
 src/github.com/matrix-org/<component-name>/storage/     # Implementation of storage used by this component.
 src/github.com/matrix-org/<component-name>/storage/<table-name>.go # Schema and queries for a single table.
-src/github.com/matrix-org/<component-name>/input/       # Consumers for internal kafka messages.
+src/github.com/matrix-org/<component-name>/consumers/   # Consumers for internal kafka messages.
 src/github.com/matrix-org/<component-name>/query/       # Implementation of internal HTTP query APIs.
 src/github.com/matrix-org/<component-name>/routing/     # Entry point for external HTTP matrix APIs.
 ```
