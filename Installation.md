@@ -28,15 +28,15 @@ Dendrite runs as many smaller processes. These processes need to know how to spe
 
                                                    DB:syncserver
                                                         |               roomserver_output_topic_dev
-                                     /sync    +---------------------+ <=====================
-                                   +--------->| dendrite-syncserver |                     ||
-                                   |          +---------------------+        +---------------------+
-Matrix      +------------------+   |        :7776               query API    | dendrite-roomserver |--DB:roomserver
-Clients --->| client-api-proxy |---+                           +------------>+---------------------+
-            +------------------+   |                           |           :7777           ^^
-          :8008                    | CS API   +---------------------+                      ||
-                                   +--------->| dendrite-clientapi  |======================||
-                                              +---------------------+   roomserver_input_topic_dev
+                                     /sync    +--------------------------+ <=====================
+                                   +--------->| dendrite-sync-api-server |                     ||
+                                   |          +--------------------------+        +----------------------+
+Matrix      +------------------+   |        :7776               query API         | dendrite-room-server |--DB:roomserver
+Clients --->| client-api-proxy |---+                           +----------------->+----------------------+
+            +------------------+   |                           |           :7777               ^^
+          :8008                    | CS API   +----------------------------+                   ||
+                                   +--------->| dendrite-client-api-server |===================||
+                                              +----------------------------+   roomserver_input_topic_dev
                                             :7778
 
 
@@ -67,7 +67,7 @@ export KAFKA_URIS=localhost:9092
 export ROOMSERVER_URL=http://localhost:7777
 export CLIENTAPI_OUTPUT_TOPIC=roomserver_input_topic_dev
 export BIND_ADDRESS=:7778
-./bin/dendrite-clientapi
+./bin/dendrite-client-api-server
 ```
 
 ### Run a room server
@@ -83,7 +83,7 @@ export KAFKA_URIS=localhost:9092
 export TOPIC_INPUT_ROOM_EVENT=roomserver_input_topic_dev
 export TOPIC_OUTPUT_ROOM_EVENT=roomserver_output_topic_dev
 export BIND_ADDRESS=:7777
-./bin/dendrite-roomserver
+./bin/dendrite-room-server
 ```
 
 ### Run a sync server
@@ -94,7 +94,7 @@ This is what implements `/sync` requests. Clients talk to this via the proxy in 
 
 ```bash
 #!/bin/bash
-./bin/dendrite-syncserver --config sync-server-localhost.config.yaml --listen ":7776"
+./bin/dendrite-sync-api-server --config sync-server-localhost.config.yaml --listen ":7776"
 ```
 
 ```yaml
