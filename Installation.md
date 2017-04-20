@@ -53,8 +53,8 @@ This is what Matrix clients will talk to. If you use the script below, point you
 
 ./bin/client-api-proxy \
 --bind-address ":8008" \
---sync-server-url "http://localhost:7776" \
---client-api-url "http://localhost:7778"
+--sync-api-server-url "http://localhost:7776" \
+--client-api-server-url "http://localhost:7778"
 ```
 
 ### Run a client api
