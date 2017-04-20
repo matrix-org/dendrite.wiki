@@ -22,3 +22,85 @@ $ gb build
 $ ./travis-install-kafka.sh
 ```
 
+Dendrite runs as many smaller processes. These processes need to know how to speak to each other. The following contains 4 scripts which will run all the required processes in order to point a Matrix client at Dendrite. Conceptually, you are wiring together to form the following diagram:
+
+```
+
+                                                   DB:syncserver
+                                                        |               roomserver_output_topic_dev
+                                     /sync    +---------------------+ <=====================
+                                   +--------->| dendrite-syncserver |                     ||
+                                   |          +---------------------+        +---------------------+
+Matrix      +------------------+   |        :7776               query API    | dendrite-roomserver |--DB:roomserver
+Clients --->| client-api-proxy |---+                           +------------>+---------------------+
+            +------------------+   |                           |           :7777           ^^
+          :8008                    | CS API   +---------------------+                      ||
+                                   +--------->| dendrite-clientapi  |======================||
+                                              +---------------------+   roomserver_input_topic_dev
+                                            :7778
+
+
+   A --> B  = HTTP requests (A = client, B = server)
+   A ==> B  = Kafka (A = producer, B = consumer)
+```
+
+### Run a client api proxy
+
+This is what Matrix clients will talk to. If you use the script below, point your client at `http://localhost:8008`.
+
+```bash
+#!/bin/bash
+
+./bin/client-api-proxy \
+--bind-address ":8008" \
+--sync-server-url "http://localhost:7776" \
+--client-api-url "http://localhost:7778"
+```
+
+### Run a client api
+
+This is what implements message sending. Clients talk to this via the proxy in order to send messages.
+
+```bash
+#!/bin/bash
+export KAFKA_URIS=localhost:9092
+export ROOMSERVER_URL=http://localhost:7777
+export CLIENTAPI_OUTPUT_TOPIC=roomserver_input_topic_dev
+export BIND_ADDRESS=:7778
+./bin/dendrite-clientapi
+```
+
+### Run a room server
+
+This is what implements the room DAG. Clients do not talk to this.
+
+```bash
+#!/bin/bash
+export DATABASE=postgres://username@localhost/roomserver?sslmode=disable
+export KAFKA_URIS=localhost:9092
+export TOPIC_INPUT_ROOM_EVENT=roomserver_input_topic_dev
+export TOPIC_OUTPUT_ROOM_EVENT=roomserver_output_topic_dev
+export BIND_ADDRESS=:7777
+./bin/dendrite-roomserver
+```
+
+### Run a sync server
+
+This is what implements `/sync` requests. Clients talk to this via the proxy in order to receive messages.
+
+```bash
+./bin/dendrite-syncserver --config sync-server-localhost.config.yaml --listen ":7776"
+```
+
+```yaml
+#sync-server-localhost.config.yaml
+
+# A list of URIs which host Kafka logs.
+consumer_uris: ["localhost:9092"]
+
+# The name of the topic which the sync server will consume events from.
+roomserver_topic: "roomserver_output_topic_dev"
+
+# The database URI to store sync server information.
+database: "postgres://username@localhost/syncserver?sslmode=disable"
+```
