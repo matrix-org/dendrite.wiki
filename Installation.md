@@ -72,6 +72,8 @@ export BIND_ADDRESS=:7778
 
 ### Run a room server
 
+**YOU NEED TO CHANGE THE POSTGRES URI.**
+
 This is what implements the room DAG. Clients do not talk to this.
 
 ```bash
@@ -86,9 +88,12 @@ export BIND_ADDRESS=:7777
 
 ### Run a sync server
 
+**YOU NEED TO CHANGE THE POSTGRES URI.**
+
 This is what implements `/sync` requests. Clients talk to this via the proxy in order to receive messages.
 
 ```bash
+#!/bin/bash
 ./bin/dendrite-syncserver --config sync-server-localhost.config.yaml --listen ":7776"
 ```
 
