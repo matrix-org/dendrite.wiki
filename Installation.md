@@ -33,7 +33,7 @@ Dendrite runs as many smaller processes. These processes need to know how to spe
                                    |          +--------------------------+        +----------------------+
 Matrix      +------------------+   |        :7776               query API         | dendrite-room-server |--DB:roomserver
 Clients --->| client-api-proxy |---+                           +----------------->+----------------------+
-            +------------------+   |                           |           :7777               ^^
+            +------------------+   |                           |               :7777           ^^
           :8008                    | CS API   +----------------------------+                   ||
                                    +--------->| dendrite-client-api-server |===================||
                                               +----------------------------+   roomserver_input_topic_dev
