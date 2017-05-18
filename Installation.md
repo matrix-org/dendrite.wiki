@@ -1,6 +1,6 @@
 Requirements:
  - Unix-based system (https://kafka.apache.org/documentation/#os)
- - Go 1.7+
+ - Go 1.8+
  - Postgres 9.5+
  - For Kafka: (n.b. in future we expect to support simpler alternatives to Kafka too)
    - JDK 1.8+ / OpenJDK 1.8+
@@ -8,7 +8,7 @@ Requirements:
 
 Developer Installation:
 ```
-# Assumes Go 1.7 and JDK 1.8 are already installed and are on PATH
+# Assumes Go 1.8 and JDK 1.8 are already installed and are on PATH
 
 # Get the code
 $ git clone git@github.com:matrix-org/dendrite.git
