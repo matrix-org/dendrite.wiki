@@ -11,7 +11,7 @@ Developer Installation:
 # Assumes Go 1.8 and JDK 1.8 are already installed and are on PATH
 
 # Get the code
-$ git clone git@github.com:matrix-org/dendrite.git
+$ git clone https://github.com/matrix-org/dendrite
 $ cd dendrite
 
 # Build it
