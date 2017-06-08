@@ -140,7 +140,17 @@ server_name: "$SERVER_NAME"
 EOF
 bin/dendrite-sync-api-server --config sync-server-config.yaml --listen ":7776" &
 
-# Start the client proxy
+# Start the media API server
+cat > media-server-config.yaml <<EOF
+database: "$DATABASE"
+server_name: "$SERVER_NAME"
+dynamic_thumbnails: true
+base_path: "media"
+max_file_size_bytes: 10485760
+EOF
+bin/dendrite-media-api-server --config media-server-config.yaml --listen ":7780" &
+
+# Start the client API proxy
 bin/client-api-proxy --bind-address ":8008" \
     --client-api-server-url "http://localhost:7778" \
     --media-api-server-url "http://localhost:7780" \
