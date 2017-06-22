@@ -40,7 +40,7 @@ createdb -O dendrite dendrite_device
 createdb -O dendrite dendrite_serverkey
 createdb -O dendrite dendrite_mediaapi
 createdb -O dendrite dendrite_roomserver
-createdb -O dendrite dendrite syncapi
+createdb -O dendrite dendrite_syncapi
 createdb -O dendrite dendrite_federationsender
 EOF
 
