@@ -35,7 +35,13 @@ ip6tables-save > /etc/iptables/rules.v6
 apt-get install -y postgresql
 su - postgres <<EOF
 createuser dendrite
-createdb dendrite
+createdb -O dendrite dendrite_account
+createdb -O dendrite dendrite_device
+createdb -O dendrite dendrite_serverkey
+createdb -O dendrite dendrite_mediaapi
+createdb -O dendrite dendrite_roomserver
+createdb -O dendrite dendrite syncapi
+createdb -O dendrite dendrite_federationsender
 EOF
 
 # Install java.
@@ -114,6 +120,7 @@ print("-----END MATRIX PRIVATE KEY-----")
 EOF
 
 cat > dendrite.yaml <<EOF
+version: v0
 matrix:
     server_name: "$SERVER_NAME"
     private_key: "matrix.key"
