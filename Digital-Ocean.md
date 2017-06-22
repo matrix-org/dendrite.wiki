@@ -99,9 +99,12 @@ echo "delete.topic.enable=true" >> kafka/config/server.properties
 
 kafka/bin/zookeeper-server-start.sh -daemon kafka/config/zookeeper.properties
 
+sleep 2
+
 KAFKA_HEAP_OPTS="-Xmx1G -Xms1G" \
 kafka/bin/kafka-server-start.sh -daemon kafka/config/server.properties
 
+sleep 2
 
 kafka/bin/kafka-topics.sh --zookeeper "$ZOOKEEPER_URIS" --create \
     --topic $TOPIC_INPUT_ROOM_EVENT --replication-factor 1 --partitions 1
