@@ -160,6 +160,7 @@ bin/dendrite-federation-api-server --config dendrite.yaml &
 bin/dendrite-client-api-server --config dendrite.yaml &
 bin/dendrite-sync-api-server --config dendrite.yaml &
 bin/dendrite-media-api-server --config dendrite.yaml &
+#bin/dendrite-federation-sender-server --config dendrite.yaml &
 
 # Start the federation API proxy
 bin/federation-api-proxy --bind-address ":8448" \
@@ -169,5 +170,6 @@ bin/federation-api-proxy --bind-address ":8448" \
 bin/client-api-proxy --bind-address ":8008" \
     --client-api-server-url "http://localhost:7771" \
     --media-api-server-url "http://localhost:7774" \
-    --sync-api-server-url "http://localhost:7773" &
+    --sync-api-server-url "http://localhost:7773" \
+    --tls-cert "" &
 ```
