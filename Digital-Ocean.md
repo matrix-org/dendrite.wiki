@@ -6,7 +6,7 @@ set -eux
 
 export DEBIAN_FRONTEND=noninteractive
 
-apt-get update
+apt-get update < /dev/null
 adduser --disabled-password --gecos "" dendrite || true
 
 # Setup a firewall
@@ -26,7 +26,7 @@ ip6tables -A INPUT -p tcp --dport 8008 -j ACCEPT
 ip6tables -A INPUT -p tcp --dport 8448 -j ACCEPT
 ip6tables -A INPUT -j REJECT
 
-apt-get install iptables-persistent -y
+apt-get install iptables-persistent -y < /dev/null
 
 iptables-save > /etc/iptables/rules.v4
 ip6tables-save > /etc/iptables/rules.v6
@@ -45,7 +45,7 @@ createdb -O dendrite dendrite_federationsender
 EOF
 
 # Install java.
-apt-get install -y openjdk-8-jre-headless
+apt-get install -y openjdk-8-jre-headless < /dev/null
 
 # Install go.
 GOVERSION="go1.8.1"
@@ -54,6 +54,8 @@ mkdir "/usr/local/$GOVERSION"
 tar -C "/usr/local/$GOVERSION" --strip-components 1 -xf "$GOVERSION.tgz"
 chmod -R a+rX /usr/local/$GOVERSION/
 ln -snf "/usr/local/$GOVERSION" "/usr/local/go"
+
+# Done
 ```
 
 ```bash
