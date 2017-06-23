@@ -32,7 +32,7 @@ iptables-save > /etc/iptables/rules.v4
 ip6tables-save > /etc/iptables/rules.v6
 
 # Install postgresql.
-apt-get install -y postgresql
+apt-get install -y postgresql < /dev/null
 su - postgres <<EOF
 createuser dendrite
 createdb -O dendrite dendrite_account
