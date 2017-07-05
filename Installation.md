@@ -76,7 +76,7 @@ matrix:
     # The path to the PEM formatted matrix private key.
     private_key: "matrix_key.pem"
     # The x509 certificates used by the federation listeners for this server
-    federation_certificates: ["/etc/dendrite/federation_tls.pem"]
+    federation_certificates: ["federation_cert.pem"]
 
 # The media repository config
 media:
@@ -146,10 +146,10 @@ Generate the keys:
 ```bash
 # generate self-signed SSL cert (unlike synapse, dendrite doesn't autogen yet)
 # N.B. to specify the right CN if needed
-test -f server.key || openssl req -x509 -newkey rsa:4096 -keyout server.key -out server.crt -days 3650 -nodes -subj /CN=localhost
+test -f federation_key.pem || openssl req -x509 -newkey rsa:4096 -keyout federation_key.pem -out federation_cert.pem -days 3650 -nodes -subj /CN=localhost
 
 # generate ed25519 signing key
-test -f matrix.key || python3 > matrix.key <<EOF
+test -f matrix_key.pem || python3 > matrix_key.pem <<EOF
 import base64;
 r = lambda n: base64.b64encode(open("/dev/urandom", "rb").read(n)).decode("utf8");
 print("-----BEGIN MATRIX PRIVATE KEY-----")
