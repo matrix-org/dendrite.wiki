@@ -44,18 +44,26 @@ Clients --->| client-api-proxy |---+                           +----------------
    A ==> B  = Kafka (A = producer, B = consumer)
 ```
 
+### Generate an SSL key/cert for the client API proxy
+
+This will generate a self-signed cert:
+
+```bash
+openssl req -nodes -x509 -newkey rsa:4096 -keyout server.key -out server.crt -days 3650
+```
+
 ### Run a client api proxy
 
-This is what Matrix clients will talk to. If you use the script below, point your client at `http://localhost:8008`.
+This is what Matrix clients will talk to. If you use the script below, point your client at `https://localhost:8448`.
 
 ```bash
 #!/bin/bash
 
 ./bin/client-api-proxy \
---bind-address ":8008" \
+--bind-address ":8448" \
 --sync-api-server-url "http://localhost:7773" \
 --client-api-server-url "http://localhost:7771" \
---media-api-server-url "http://localhost:7774" \
+--media-api-server-url "http://localhost:7774"
 ```
 
 ### Setup a dendrite config
