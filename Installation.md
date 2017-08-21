@@ -51,9 +51,9 @@ Postgres setup:
 * Create role:
   ```bash
   sudo -u postgres createuser -P dendrite     # prompts for password
-  ```bash
-* Create databases:
   ```
+* Create databases:
+  ```bash
   for i in account device mediaapi syncapi roomserver serverkey federationsender; do
       sudo -u postgres createdb -O dendrite dendrite_$i
   done
@@ -100,6 +100,8 @@ This is what implements message sending. Clients talk to this via the proxy in o
 ./bin/dendrite-client-api-server --config=dendrite.yaml
 ```
 
+(If this fails with `pq: syntax error at or near "ON"`, check you are using at least postgres 9.5.)
+
 ### Run a room server
 
 This is what implements the room DAG. Clients do not talk to this.
@@ -113,6 +115,13 @@ This is what implements the room DAG. Clients do not talk to this.
 This is what implements `/sync` requests. Clients talk to this via the proxy in order to receive messages.
 
 ```bash
-#!/bin/bash
 ./bin/dendrite-sync-api-server --config dendrite.yaml
+```
+
+### Run a media server
+
+This implements `/media` requests. Clients talk to this via the proxy in order to upload and retrieve media.
+
+```bash
+./bin/dendrite-media-api-server --config dendrite.yaml
 ```
