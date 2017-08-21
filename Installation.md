@@ -62,7 +62,7 @@ Postgres setup:
 Generate the keys (unlike synapse, dendrite doesn't autogen yet):
 
 ```bash
-# Generate a self-signed SSL cert for federation and the client API proxy:
+# Generate a self-signed SSL cert for federation:
 test -f server.key || openssl req -x509 -newkey rsa:4096 -keyout server.key -out server.crt -days 3650 -nodes -subj /CN=localhost
 
 # generate ed25519 signing key
@@ -80,13 +80,13 @@ Create config file, based on `dendrite-config.yaml`. Call it `dendrite.yaml`. Ed
 
 ### Run a client api proxy
 
-This is what Matrix clients will talk to. If you use the script below, point your client at `https://localhost:8448`.
+This is what Matrix clients will talk to. If you use the script below, point your client at `http://localhost:8008`.
 
 ```bash
 #!/bin/bash
 
 ./bin/client-api-proxy \
---bind-address ":8448" \
+--bind-address ":8008" \
 --sync-api-server-url "http://localhost:7773" \
 --client-api-server-url "http://localhost:7771" \
 --media-api-server-url "http://localhost:7774"
