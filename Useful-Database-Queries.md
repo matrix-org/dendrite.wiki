@@ -1,3 +1,5 @@
+The below queries may come in useful when hacking on or debugging Dendrite.
+
 ## Roomserver
 
 ### Get current room state
