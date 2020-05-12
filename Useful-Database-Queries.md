@@ -19,7 +19,7 @@ INNER JOIN roomserver_event_json
 WHERE roomserver_rooms.room_id = '!zVpPeWAObqutioiNzB:jki.re'
 ```
 
-### Get room state at a specific event
+### Get room state at (before) a specific event
 
 ```
 SELECT event_type, event_state_key, event_json FROM roomserver_events
