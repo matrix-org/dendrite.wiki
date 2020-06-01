@@ -129,7 +129,7 @@ For the linear DAG, the state after B is the same as the state before C. However
 This is intuitive and simple but unfortunately is wrong because it means that we are entirely trusting the room state in `/state_ids`. Consider the example:
 
 ```
- TODO: Explain an attack.
+TODO: explain an attack
 ```
 
 We need to perform state resolution to resolve this. So instead, server implementations should do the following...
@@ -138,10 +138,28 @@ We need to perform state resolution to resolve this. So instead, server implemen
 - We want to persist X,Y,Z
 - You need to know the state before X.
 Steps:
-- Get the state AFTER X's prev_events
+- Get the state AFTER X's prev_events. If the prev_event was W, this means getting `/state_ids` for W then applying W itself.
 - Apply your current known state after event C.
 - Apply state resolution over it.
 - You now have the state before X.
+
+```
+ A         A            A
+ |        / \           |
+ B       B   D          B
+ |       |   |          |
+ C--.    C   E          C----.
+ |  |    |   |         / \   |
+... |    |  ...      ... ... |
+ |  |    |   |         \ /   |
+ X--`     `--X          X----`
+ |           |          |
+ Y           Y          Y
+ |           |          |
+ Z           Z          Z
+
+The state that gets mixed in to work out the state before X.
+```
 
 ##### Woah there, what?!
 Yep, we mix in what we previously knew about the room into the state resolution algorithm, and rely on the algorithm to come to a sensible conclusion.
@@ -150,7 +168,6 @@ Effectively, we're pretending that C is a prev_event to X, even when it isn't! T
 ```
 TODO: Explain how this fixes the attack
 ```
-
 
 #### Rejected events
 TODO
