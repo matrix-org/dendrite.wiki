@@ -35,3 +35,14 @@ INNER JOIN roomserver_event_json
 	ON roomserver_state_block.event_nid = roomserver_event_json.event_nid
 WHERE roomserver_events.event_id = '$ZONCZPPj1dISY581ddYDqCqgMW4YrmGXclLWfP8ttJA'
 ```
+
+### Get a list of rooms that local users are joined to
+
+```
+SELECT room_id, event_state_key as user_id FROM roomserver_membership
+INNER JOIN roomserver_event_state_keys
+	ON roomserver_membership.target_nid = roomserver_event_state_keys.event_state_key_nid
+INNER JOIN roomserver_rooms
+	ON roomserver_rooms.room_nid = roomserver_membership.room_nid
+WHERE target_local = true AND membership_nid = 3
+```
