@@ -152,11 +152,11 @@ Steps:
  |  |    |   |         / \   |
 ... |    |  ...      ... ... |
  |  |    |   |         \ /   |
- X--`     `--X          X----`
- |           |          |
- Y           Y          Y
- |           |          |
- Z           Z          Z
+ X  |    |   X          X    |
+ |  |    |   |          |    |
+ Y  |    |   Y          Y    |
+ |  |    |   |          |    |
+ Z--`    `---Z          Z----`
 
 The state that gets mixed in to work out the state before X.
 ```
