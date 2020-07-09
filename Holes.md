@@ -119,29 +119,16 @@ After C ____C
 ```
 For the linear DAG, the state after B is the same as the state before C. However, for the fork DAG, the state after B has no knowledge of A and hence isn't included. The state before C is the result of the state resolution algorithm being applied over the two branches A,B and hence will result in different state.
 
+TODO: When to use /backfill vs /get_missing_events
 
-#### How to not work out the state before X
-
+#### How to persist backfilled messages
 - We want to persist X,Y,Z
-- You need to know the state before X.
-- Get the state before X (e.g via `/state_ids`)
+- Request the state before X from the remote homeserver e.g via `/state_ids`
+- Authorise that X is allowed according to that state, then apply X to that state.
+- Authorise that Y is allowed according to the new state, then apply Y to that state.
+- Authorise that Z is allowed according to the new state, then apply Z to that state.
 
-This is intuitive and simple but unfortunately is wrong because it means that we are entirely trusting the room state in `/state_ids`. Consider the example:
-
-```
-TODO: explain an attack
-```
-
-We need to perform state resolution to resolve this. So instead, server implementations should do the following...
-
-#### How to work out state before X
-- We want to persist X,Y,Z
-- You need to know the state before X.
-Steps:
-- Get the state AFTER X's prev_events. If the prev_event was W, this means getting `/state_ids` for W then applying W itself.
-- Apply your current known state after event C.
-- Apply state resolution over it.
-- You now have the state before X.
+It's very important that if there is a hole (that is, you do not know X's `prev_events`) that you mix in what you last knew as the following diagrams show:
 
 ```
  A         A            A
@@ -157,17 +144,9 @@ Steps:
  Y  |    |   Y          Y    |
  |  |    |   |          |    |
  Z--`    `---Z          Z----`
-
-The state that gets mixed in to work out the state before X.
 ```
 
-##### Woah there, what?!
-Yep, we mix in what we previously knew about the room into the state resolution algorithm, and rely on the algorithm to come to a sensible conclusion.
-Effectively, we're pretending that C is a prev_event to X, even when it isn't! This fixes the attack whereby:
-
-```
-TODO: Explain how this fixes the attack
-```
+TODO: Explain why
 
 #### Rejected events
 TODO
