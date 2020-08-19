@@ -25,15 +25,15 @@ When running a monolith deployment, the `internal` packages are used exclusively
 
 When running a polylith deployment, the `inthttp` package wraps the API calls by taking the request struct, serialising it to JSON and then sending it over the network to the remote component. That component will then deserialise the request, call the matching `internal` API function locally and then serialise the response before sending it back to the calling component.
 
-It is therefore important that both the `internal` and the `inthttp` packages implement the interface as defined in the `api` package exactly, so that they can be used interchangeably. 
+All internal HTTP APIs must be registered onto the **internal API mux** so that they are exposed on the correct listeners in polylith and/or full HTTP monolith mode.
+
+It is important that both the `internal` and the `inthttp` packages implement the interface as defined in the `api` package exactly, so that they can be used interchangeably. 
 
 Today there are three main classes of API functions:
 
 1. `Query` calls, which typically take a set of inputs and return something in response, without causing side-effects or changing state
 2. `Perform` calls, which typically take a set of inputs and synchronously perform a task that will change state or have side-effects, optionally returning some return values
 3. `Input` calls, which typically take a set of inputs and either synchronously or asynchronously perform a task that will change state, typically without returning any return values
-
-All internal HTTP APIs must be registered onto the **internal API mux** so that they are exposed on the correct listeners in polylith and/or full HTTP monolith mode.
 
 ## External APIs
 
