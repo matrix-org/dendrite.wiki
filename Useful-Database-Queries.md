@@ -1,4 +1,4 @@
-The below queries may come in useful when hacking on or debugging Dendrite.
+The below queries may come in useful when hacking on or debugging Dendrite. These queries are tested with Postgres only.
 
 ## Roomserver
 
