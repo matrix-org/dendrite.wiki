@@ -46,6 +46,20 @@ For this, the component must implement a `routing` package, which will contain a
 
 ## Kafka producers
 
+A component may produce Kafka events onto one or more Kafka topics for consumption by other components. Code for producing Kafka events is always implemented in the component's `producer` package. 
+
+Each Kafka topic is owned explicitly by one component - under no circumstances should a component write to a Kafka topic owned by another component.
+
 ## Kafka consumers
 
+A component may consume Kafka events from one or more Kafka topics. Code for consuming Kafka events is always implemented in the component's `consumer` package. 
+
+Any number of components may subscribe to a given Kafka topic, although it is important to understand that the component will be expected to deal with *every* event that arrives from a given topic.
 ## Database storage
+
+Components often need to persist data to the disk in order to be useful. This is typically done by implementing database code in the component's `storage` package.
+
+Unless there are exceptional circumstances, non-file-based storage is always done using an SQL database. Dendrite implements two SQL backends, therefore a component must implement both:
+
+1. PostgreSQL - the preferred database engine, especially for medium-to-large deployments
+2. SQLite - used mainly for single-user deployments
