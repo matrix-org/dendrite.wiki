@@ -33,12 +33,14 @@ Today there are three main classes of API functions:
 2. `Perform` calls, which typically take a set of inputs and synchronously perform a task that will change state or have side-effects, optionally returning some return values
 3. `Input` calls, which typically take a set of inputs and either synchronously or asynchronously perform a task that will change state, typically without returning any return values
 
+All internal HTTP APIs must be registered onto the **internal API mux** so that they are exposed on the correct listeners in polylith and/or full HTTP monolith mode.
+
 ## External APIs
 
-A component that wishes to export HTTP endpoints to clients, other federated homeservers etc can do so by registering HTTP endpoints onto one of the public API muxes:
+A component that wishes to export HTTP endpoints to clients, other federated homeservers etc must do so by registering HTTP endpoints onto one of the public API muxes:
 
-- The public client API mux is for registering endpoints to be accessed by clients (under `/_matrix/client`)
-- The public federation API mux is for registering endpoints to be accessed by other federated homeservers (under `/_matrix/federation`)
+- The **public client API mux** is for registering endpoints to be accessed by clients (under `/_matrix/client`)
+- The **public federation API mux** is for registering endpoints to be accessed by other federated homeservers (under `/_matrix/federation`)
 
 For this, the component must implement a `routing` package, which will contain all of the code for setting up and handling these requests. A number of helper functions are available in `httputil` which assist in creating authenticated or federation endpoints with the correct CORS and federation header header/access token verification - these are always used.
 
