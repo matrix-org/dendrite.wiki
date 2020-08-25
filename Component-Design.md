@@ -55,6 +55,7 @@ Each Kafka topic is owned explicitly by one component - under no circumstances s
 A component may consume Kafka events from one or more Kafka topics. Code for consuming Kafka events is always implemented in the component's `consumer` package. 
 
 Any number of components may subscribe to a given Kafka topic, although it is important to understand that the component will be expected to deal with *every* event that arrives from a given topic.
+
 ## Database storage
 
 Components often need to persist data to the disk in order to be useful. This is typically done by implementing database code in the component's `storage` package.
@@ -63,3 +64,7 @@ Unless there are exceptional circumstances, non-file-based storage is always don
 
 1. PostgreSQL - the preferred database engine, especially for medium-to-large deployments
 2. SQLite - used mainly for single-user deployments
+
+Each component is expected to maintain its own database and all tables should be namespaced to avoid conflicts in the event that multiple components share the same Postgres database, for example. (This happens in Sytest.)
+
+All storage code is kept in the component's `storage` package.
