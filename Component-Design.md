@@ -67,4 +67,4 @@ Unless there are exceptional circumstances, non-file-based storage is always don
 
 Each component is expected to maintain its own database and all tables should be namespaced to avoid conflicts in the event that multiple components share the same Postgres database, for example. (This happens in Sytest.)
 
-All storage code is kept in the component's `storage` package.
+All storage code is kept in the component's `storage` package - the package should export an interface with pragmatic and useful functions but without exposing any of the internal details of the storage layer. Numeric IDs used in storage, SQL transactions etc should not cross the top-level storage interface.
