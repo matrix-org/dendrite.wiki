@@ -61,3 +61,28 @@ INNER JOIN roomserver_rooms
 	ON roomserver_rooms.room_nid = roomserver_membership.room_nid
 WHERE target_local = true AND membership_nid = 3
 ```
+
+### Clean unused state snapshots and state blocks
+
+```
+BEGIN WORK;
+LOCK TABLE roomserver_state_snapshots IN EXCLUSIVE MODE;
+LOCK TABLE roomserver_rooms IN EXCLUSIVE MODE;
+LOCK TABLE roomserver_events IN EXCLUSIVE MODE;
+
+DELETE FROM roomserver_state_snapshots WHERE state_snapshot_nid = ANY(
+	SELECT state_snapshot_nid FROM roomserver_state_snapshots EXCEPT ALL(
+		SELECT state_snapshot_nid FROM roomserver_events UNION
+		SELECT state_snapshot_nid FROM roomserver_rooms
+	)
+);
+
+
+DELETE FROM roomserver_state_block WHERE state_block_nid = ANY( 
+	SELECT DISTINCT state_block_nid FROM roomserver_state_block EXCEPT ALL(
+		SELECT DISTINCT unnest(state_block_nids) FROM roomserver_state_snapshots
+	)
+);
+
+COMMIT WORK;
+```
