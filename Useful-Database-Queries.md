@@ -16,7 +16,7 @@ INNER JOIN roomserver_event_types
 	ON roomserver_state_block.event_type_nid = roomserver_event_types.event_type_nid
 INNER JOIN roomserver_event_json
 	ON roomserver_state_block.event_nid = roomserver_event_json.event_nid
-WHERE roomserver_rooms.room_id = '!zVpPeWAObqutioiNzB:jki.re'
+WHERE roomserver_rooms.room_id = '!zVpPeWAObqutioiNzB:jki.re';
 ```
 
 ### Get room state at (before) a specific event
@@ -33,7 +33,7 @@ INNER JOIN roomserver_event_types
 	ON roomserver_state_block.event_type_nid = roomserver_event_types.event_type_nid
 INNER JOIN roomserver_event_json
 	ON roomserver_state_block.event_nid = roomserver_event_json.event_nid
-WHERE roomserver_events.event_id = '$ZONCZPPj1dISY581ddYDqCqgMW4YrmGXclLWfP8ttJA'
+WHERE roomserver_events.event_id = '$ZONCZPPj1dISY581ddYDqCqgMW4YrmGXclLWfP8ttJA';
 ```
 
 ### Get specific state snapshot
@@ -59,7 +59,7 @@ INNER JOIN roomserver_event_state_keys
 	ON roomserver_membership.target_nid = roomserver_event_state_keys.event_state_key_nid
 INNER JOIN roomserver_rooms
 	ON roomserver_rooms.room_nid = roomserver_membership.room_nid
-WHERE target_local = true AND membership_nid = 3
+WHERE target_local = true AND membership_nid = 3;
 ```
 
 ### Clean unused state snapshots and state blocks
@@ -69,20 +69,16 @@ BEGIN WORK;
 LOCK TABLE roomserver_state_snapshots IN EXCLUSIVE MODE;
 LOCK TABLE roomserver_rooms IN EXCLUSIVE MODE;
 LOCK TABLE roomserver_events IN EXCLUSIVE MODE;
-
 DELETE FROM roomserver_state_snapshots WHERE state_snapshot_nid = ANY(
 	SELECT state_snapshot_nid FROM roomserver_state_snapshots EXCEPT ALL(
 		SELECT state_snapshot_nid FROM roomserver_events UNION
 		SELECT state_snapshot_nid FROM roomserver_rooms
 	)
 );
-
-
 DELETE FROM roomserver_state_block WHERE state_block_nid = ANY( 
 	SELECT DISTINCT state_block_nid FROM roomserver_state_block EXCEPT ALL(
 		SELECT DISTINCT unnest(state_block_nids) FROM roomserver_state_snapshots
 	)
 );
-
 COMMIT WORK;
 ```
