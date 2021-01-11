@@ -89,5 +89,5 @@ COMMIT WORK;
 SELECT room_id, array_length(latest_event_nids, 1) AS fwd_extremities
 FROM roomserver_rooms
 GROUP BY room_id, latest_event_nids
-ORDER BY fwd_extremities DESC
+ORDER BY fwd_extremities DESC;
 ```
