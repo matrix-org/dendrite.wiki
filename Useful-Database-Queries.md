@@ -82,3 +82,12 @@ DELETE FROM roomserver_state_block WHERE state_block_nid = ANY(
 );
 COMMIT WORK;
 ```
+
+### Count forward extremities
+
+```
+SELECT room_id, array_length(latest_event_nids, 1) AS fwd_extremities
+FROM roomserver_rooms
+GROUP BY room_id, latest_event_nids
+ORDER BY fwd_extremities DESC
+```
